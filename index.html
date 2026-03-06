@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vanta Docs — Documentation Officielle</title>
+  <link rel="icon" type="image/png" href="ecussonvnt.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/a022d4a632.js" crossorigin="anonymous"></script>
+  <style>
+    /* ── TOKENS ──────────────────────────────────────────────── */
+    :root {
+      --gold:        #FFD700;
+      --gold-dim:    rgba(255,215,0,0.12);
+      --gold-line:   rgba(255,215,0,0.18);
+      --orange:      #FF8C00;
+      --black:       #000;
+      --dark:        #080808;
+      --dark2:       #0d0d0d;
+      --dark3:       #121212;
+      --dark4:       #181818;
+      --text:        #c8c8c8;
+      --text-dim:    rgba(255,255,255,0.4);
+      --text-faint:  rgba(255,255,255,0.18);
+      --sidebar-w:   280px;
+      --topbar-h:    56px;
+      --font-display:'Orbitron', sans-serif;
+      --font-body:   'Rajdhani', sans-serif;
+      --font-mono:   'JetBrains Mono', monospace;
+      --radius:      4px;
+      --ease:        cubic-bezier(0.16,1,0.3,1);
+    }
+
+    /* ── RESET ───────────────────────────────────────────────── */
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: var(--font-body);
+      background: var(--black);
+      color: var(--text);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { background: none; border: none; font-family: inherit; cursor: pointer; }
+    ul, ol { list-style: none; }
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--dark); }
+    ::-webkit-scrollbar-thumb { background: rgba(255,215,0,0.2); border-radius: 99px; }
+    ::selection { background: rgba(255,215,0,0.2); color: white; }
+
+    /* ── TOPBAR ──────────────────────────────────────────────── */
+    .topbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--topbar-h);
+      background: rgba(0,0,0,0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--gold-line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      z-index: 100;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .topbar-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .topbar-logo img {
+      height: 28px;
+      width: auto;
+      filter: drop-shadow(0 0 6px rgba(255,165,0,0.3));
+      border-radius: 50%;
+    }
+
+    .topbar-wordmark {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 0.8rem;
+      letter-spacing: 4px;
+      background: linear-gradient(135deg, var(--orange), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .topbar-sep {
+      width: 1px;
+      height: 20px;
+      background: var(--gold-line);
+    }
+
+    .topbar-tag {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--text-dim);
+      letter-spacing: 1px;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .topbar-version {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      color: var(--gold);
+      background: var(--gold-dim);
+      border: 1px solid var(--gold-line);
+      padding: 3px 10px;
+      border-radius: 99px;
+      letter-spacing: 1px;
+    }
+
+    .topbar-link {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      transition: color 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .topbar-link:hover { color: var(--gold); }
+
+    .burger {
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      padding: 6px;
+    }
+
+    .burger span {
+      display: block;
+      width: 20px;
+      height: 2px;
+      background: var(--gold);
+      transition: transform 0.3s, opacity 0.3s;
+      transform-origin: center;
+    }
+
+    .burger.open span:nth-child(1) { transform: rotate(45deg) translate(4px,4px); }
+    .burger.open span:nth-child(2) { opacity: 0; }
+    .burger.open span:nth-child(3) { transform: rotate(-45deg) translate(4px,-4px); }
+
+    /* ── LAYOUT ──────────────────────────────────────────────── */
+    .layout {
+      display: flex;
+      padding-top: var(--topbar-h);
+      min-height: 100vh;
+    }
+
+    /* ── SIDEBAR ─────────────────────────────────────────────── */
+    .sidebar {
+      position: fixed;
+      top: var(--topbar-h);
+      left: 0;
+      width: var(--sidebar-w);
+      height: calc(100vh - var(--topbar-h));
+      background: var(--dark2);
+      border-right: 1px solid var(--gold-line);
+      overflow-y: auto;
+      padding: 28px 0 40px;
+      z-index: 90;
+      transition: transform 0.35s var(--ease);
+    }
+
+    .sidebar-section {
+      margin-bottom: 8px;
+    }
+
+    .sidebar-section-title {
+      font-family: var(--font-mono);
+      font-size: 0.55rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--text-faint);
+      padding: 12px 24px 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sidebar-section-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--gold-line);
+    }
+
+    .sidebar-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 24px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-dim);
+      border-left: 2px solid transparent;
+      transition: color 0.2s, border-color 0.2s, background 0.2s;
+      letter-spacing: 0.3px;
+    }
+
+    .sidebar-link i {
+      font-size: 0.75rem;
+      width: 16px;
+      text-align: center;
+      opacity: 0.6;
+    }
+
+    .sidebar-link:hover {
+      color: white;
+      background: rgba(255,255,255,0.03);
+    }
+
+    .sidebar-link.active {
+      color: var(--gold);
+      border-left-color: var(--gold);
+      background: var(--gold-dim);
+    }
+
+    .sidebar-link.active i { opacity: 1; }
+
+    .sidebar-sub {
+      padding-left: 50px;
+      font-size: 0.78rem;
+      color: var(--text-faint);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sidebar-sub::before {
+      content: '─';
+      font-size: 0.6rem;
+      opacity: 0.4;
+    }
+
+    .sidebar-sub:hover { color: var(--text-dim); }
+
+    /* ── MAIN CONTENT ────────────────────────────────────────── */
+    .main {
+      margin-left: var(--sidebar-w);
+      flex: 1;
+      min-width: 0;
+      padding: 56px 80px 100px;
+      max-width: 900px;
+    }
+
+    /* ── SECTIONS ────────────────────────────────────────────── */
+    .doc-section {
+      margin-bottom: 80px;
+      scroll-margin-top: 80px;
+    }
+
+    .doc-section + .doc-section {
+      border-top: 1px solid var(--gold-line);
+      padding-top: 64px;
+    }
+
+    /* ── HEADINGS ────────────────────────────────────────────── */
+    .doc-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .doc-eyebrow::before {
+      content: '';
+      width: 24px;
+      height: 1px;
+      background: var(--gold);
+      opacity: 0.5;
+    }
+
+    .doc-h1 {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      font-weight: 900;
+      color: white;
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+
+    .doc-h1 .accent { color: var(--gold); }
+
+    .doc-lead {
+      font-size: 1.05rem;
+      color: var(--text-dim);
+      line-height: 1.75;
+      margin-bottom: 40px;
+      max-width: 620px;
+    }
+
+    .doc-h2 {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: white;
+      letter-spacing: 1px;
+      margin: 40px 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .doc-h2::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--gold-line);
+    }
+
+    .doc-h2 .h2-icon {
+      color: var(--gold);
+      font-size: 0.85rem;
+    }
+
+    .doc-h3 {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: rgba(255,255,255,0.85);
+      letter-spacing: 0.5px;
+      margin: 24px 0 10px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      font-size: 0.75rem;
+    }
+
+    .doc-p {
+      font-size: 0.98rem;
+      color: var(--text);
+      line-height: 1.8;
+      margin-bottom: 16px;
+    }
+
+    /* ── CALLOUTS ────────────────────────────────────────────── */
+    .callout {
+      display: flex;
+      gap: 14px;
+      padding: 16px 20px;
+      border-radius: var(--radius);
+      margin: 24px 0;
+      border-left: 3px solid;
+    }
+
+    .callout-icon { font-size: 1rem; flex-shrink: 0; margin-top: 2px; }
+
+    .callout-body { font-size: 0.9rem; line-height: 1.7; }
+
+    .callout-body strong { display: block; font-size: 0.8rem; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 4px; }
+
+    .callout.warning {
+      background: rgba(255,165,0,0.06);
+      border-color: var(--orange);
+    }
+    .callout.warning .callout-icon { color: var(--orange); }
+    .callout.warning .callout-body strong { color: var(--orange); }
+
+    .callout.info {
+      background: rgba(255,215,0,0.05);
+      border-color: var(--gold);
+    }
+    .callout.info .callout-icon { color: var(--gold); }
+    .callout.info .callout-body strong { color: var(--gold); }
+
+    .callout.danger {
+      background: rgba(255,60,60,0.06);
+      border-color: #ff4444;
+    }
+    .callout.danger .callout-icon { color: #ff4444; }
+    .callout.danger .callout-body strong { color: #ff4444; }
+
+    .callout.success {
+      background: rgba(74,222,128,0.05);
+      border-color: #4ade80;
+    }
+    .callout.success .callout-icon { color: #4ade80; }
+    .callout.success .callout-body strong { color: #4ade80; }
+
+    /* ── RULES LIST ──────────────────────────────────────────── */
+    .rules-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: 20px 0;
+    }
+
+    .rule-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      padding: 16px 20px;
+      background: var(--dark3);
+      border: 1px solid var(--gold-line);
+      border-radius: var(--radius);
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .rule-item:hover {
+      border-color: rgba(255,215,0,0.28);
+      background: var(--dark4);
+    }
+
+    .rule-num {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 500;
+      color: var(--gold);
+      background: var(--gold-dim);
+      border: 1px solid var(--gold-line);
+      padding: 2px 8px;
+      border-radius: 3px;
+      flex-shrink: 0;
+      margin-top: 2px;
+      letter-spacing: 1px;
+    }
+
+    .rule-text {
+      font-size: 0.93rem;
+      line-height: 1.65;
+      color: var(--text);
+    }
+
+    .rule-text strong {
+      color: white;
+      font-weight: 700;
+    }
+
+    /* ── SANCTIONS TABLE ─────────────────────────────────────── */
+    .sanction-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+      font-size: 0.85rem;
+    }
+
+    .sanction-table th {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      padding: 10px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--gold-line);
+      background: var(--dark3);
+    }
+
+    .sanction-table td {
+      padding: 12px 16px;
+      border-bottom: 1px solid rgba(255,215,0,0.06);
+      color: var(--text);
+      vertical-align: top;
+      line-height: 1.5;
+    }
+
+    .sanction-table tr:hover td { background: rgba(255,255,255,0.015); }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 99px;
+      border: 1px solid;
+    }
+
+    .badge-warn  { color: var(--orange); border-color: rgba(255,140,0,0.4); background: rgba(255,140,0,0.1); }
+    .badge-mute  { color: #aaa; border-color: rgba(170,170,170,0.3); background: rgba(170,170,170,0.07); }
+    .badge-kick  { color: #f87; border-color: rgba(255,130,120,0.4); background: rgba(255,130,120,0.08); }
+    .badge-ban   { color: #f44; border-color: rgba(255,60,60,0.4); background: rgba(255,60,60,0.08); }
+    .badge-ok    { color: #4ade80; border-color: rgba(74,222,128,0.35); background: rgba(74,222,128,0.07); }
+
+    /* ── STEPS (recrutement) ─────────────────────────────────── */
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      margin: 28px 0;
+      position: relative;
+    }
+
+    .steps::before {
+      content: '';
+      position: absolute;
+      left: 22px;
+      top: 44px;
+      bottom: 44px;
+      width: 1px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      opacity: 0.3;
+    }
+
+    .step {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      padding: 20px 0;
+    }
+
+    .step-bubble {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--dark3);
+      border: 1.5px solid var(--gold-line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-family: var(--font-display);
+      font-size: 0.7rem;
+      font-weight: 900;
+      color: var(--gold);
+      transition: border-color 0.2s, background 0.2s;
+      position: relative;
+      z-index: 1;
+    }
+
+    .step:hover .step-bubble {
+      border-color: var(--gold);
+      background: var(--gold-dim);
+    }
+
+    .step-body { flex: 1; padding-top: 8px; }
+
+    .step-title {
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: white;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+
+    .step-desc {
+      font-size: 0.88rem;
+      color: var(--text-dim);
+      line-height: 1.65;
+    }
+
+    .step-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.58rem;
+      letter-spacing: 1px;
+      color: var(--gold);
+      background: var(--gold-dim);
+      border: 1px solid var(--gold-line);
+      padding: 2px 8px;
+      border-radius: 3px;
+      margin-top: 8px;
+    }
+
+    /* ── CRITERIA GRID ───────────────────────────────────────── */
+    .criteria-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin: 20px 0;
+    }
+
+    .criteria-card {
+      padding: 18px 20px;
+      background: var(--dark3);
+      border: 1px solid var(--gold-line);
+      border-radius: var(--radius);
+      transition: border-color 0.2s;
+    }
+
+    .criteria-card:hover { border-color: rgba(255,215,0,0.3); }
+
+    .criteria-icon {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+    }
+
+    .criteria-title {
+      font-family: var(--font-display);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: white;
+      margin-bottom: 6px;
+    }
+
+    .criteria-desc {
+      font-size: 0.8rem;
+      color: var(--text-dim);
+      line-height: 1.55;
+    }
+
+    /* ── GAMES CHIPS ─────────────────────────────────────────── */
+    .game-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 16px 0;
+    }
+
+    .game-chip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      background: var(--dark3);
+      border: 1px solid var(--gold-line);
+      border-radius: 99px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-dim);
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .game-chip:hover { color: white; border-color: rgba(255,215,0,0.3); }
+    .game-chip .dot { width: 6px; height: 6px; border-radius: 50%; }
+
+    /* ── DISCORD CTA ─────────────────────────────────────────── */
+    .discord-cta {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 24px 28px;
+      background: linear-gradient(135deg, rgba(88,101,242,0.1), rgba(255,215,0,0.04));
+      border: 1px solid rgba(88,101,242,0.25);
+      border-radius: var(--radius);
+      margin: 32px 0;
+      flex-wrap: wrap;
+    }
+
+    .discord-cta-icon {
+      font-size: 2rem;
+      color: #5865F2;
+      flex-shrink: 0;
+    }
+
+    .discord-cta-body { flex: 1; }
+
+    .discord-cta-body strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+      color: white;
+      margin-bottom: 4px;
+    }
+
+    .discord-cta-body span {
+      font-size: 0.85rem;
+      color: var(--text-dim);
+    }
+
+    .discord-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 22px;
+      background: #5865F2;
+      color: white;
+      font-family: var(--font-display);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      border-radius: var(--radius);
+      transition: filter 0.2s, transform 0.2s;
+      flex-shrink: 0;
+    }
+
+    .discord-cta-btn:hover {
+      filter: brightness(1.15);
+      transform: translateY(-2px);
+    }
+
+    /* ── INLINE TAG ──────────────────────────────────────────── */
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 0.75em;
+      padding: 1px 6px;
+      background: var(--gold-dim);
+      border: 1px solid var(--gold-line);
+      border-radius: 3px;
+      color: var(--gold);
+      letter-spacing: 0.5px;
+    }
+
+    /* ── ON THIS PAGE (TOC) ──────────────────────────────────── */
+    .toc {
+      position: sticky;
+      top: 80px;
+      float: right;
+      width: 200px;
+      margin-left: 40px;
+      margin-bottom: 40px;
+    }
+
+    /* ── FOOTER ──────────────────────────────────────────────── */
+    .doc-footer {
+      margin-left: var(--sidebar-w);
+      padding: 24px 80px;
+      border-top: 1px solid var(--gold-line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .doc-footer-brand {
+      font-family: var(--font-display);
+      font-size: 0.65rem;
+      letter-spacing: 3px;
+      color: var(--text-faint);
+    }
+
+    .doc-footer-brand span { color: var(--gold); }
+
+    .doc-footer-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .doc-footer-links a {
+      font-size: 0.75rem;
+      color: var(--text-faint);
+      transition: color 0.2s;
+    }
+
+    .doc-footer-links a:hover { color: var(--gold); }
+
+    /* ── PROGRESS BAR ────────────────────────────────────────── */
+    .progress-bar {
+      position: fixed;
+      top: var(--topbar-h);
+      left: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--orange), var(--gold));
+      width: 0%;
+      z-index: 200;
+      transition: width 0.1s linear;
+    }
+
+    /* ── HIGHLIGHT ───────────────────────────────────────────── */
+    mark {
+      background: rgba(255,215,0,0.15);
+      color: var(--gold);
+      padding: 0 4px;
+      border-radius: 2px;
+    }
+
+    /* ── RESPONSIVE ──────────────────────────────────────────── */
+    @media (max-width: 960px) {
+      .main { padding: 40px 40px 80px; }
+    }
+
+    @media (max-width: 768px) {
+      :root { --sidebar-w: 0px; }
+
+      .sidebar {
+        width: 260px;
+        transform: translateX(-100%);
+      }
+
+      .sidebar.open { transform: translateX(0); }
+
+      .burger { display: flex; }
+
+      .main {
+        margin-left: 0;
+        padding: 32px 24px 80px;
+      }
+
+      .doc-footer { margin-left: 0; padding: 20px 24px; }
+      .criteria-grid { grid-template-columns: 1fr; }
+      .topbar-tag { display: none; }
+      .topbar-sep { display: none; }
+    }
+
+    @media (max-width: 480px) {
+      .main { padding: 24px 16px 60px; }
+      .discord-cta { flex-direction: column; }
+      .sanction-table { font-size: 0.75rem; }
+      .sanction-table th, .sanction-table td { padding: 8px 10px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PROGRESS BAR -->
+  <div class="progress-bar" id="progressBar"></div>
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="burger" id="burger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <a href="index.html" class="topbar-logo">
+        <img src="ecussonvnt.png" alt="Vanta">
+        <span class="topbar-wordmark">VANTA</span>
+      </a>
+      <div class="topbar-sep"></div>
+      <span class="topbar-tag">docs</span>
+    </div>
+    <div class="topbar-right">
+      <span class="topbar-version">v1.0</span>
+      <a href="https://vanta-esport.github.io/site/" class="topbar-link">
+        <i class="fa-solid fa-arrow-left"></i> Site principal
+      </a>
+      <a href="https://discord.gg/Fx5rB7HHHe" target="_blank" class="topbar-link">
+        <i class="fa-brands fa-discord"></i> Discord
+      </a>
+    </div>
+  </header>
+
+  <div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+      <div class="sidebar-section">
+        <div class="sidebar-section-title">Introduction</div>
+        <a href="#intro" class="sidebar-link active" data-section="intro">
+          <i class="fa-solid fa-house"></i> Présentation
+        </a>
+        <a href="#valeurs" class="sidebar-link" data-section="valeurs">
+          <i class="fa-solid fa-star"></i> Valeurs & Vision
+        </a>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-section-title">Règlement</div>
+        <a href="#reglement-general" class="sidebar-link" data-section="reglement-general">
+          <i class="fa-solid fa-scale-balanced"></i> Règles Générales
+        </a>
+        <a href="#reglement-jeu" class="sidebar-link" data-section="reglement-jeu">
+          <i class="fa-solid fa-gamepad"></i> Comportement en Jeu
+        </a>
+        <a href="#reglement-discord" class="sidebar-link" data-section="reglement-discord">
+          <i class="fa-brands fa-discord"></i> Règles Discord
+        </a>
+        <a href="#sanctions" class="sidebar-link" data-section="sanctions">
+          <i class="fa-solid fa-triangle-exclamation"></i> Sanctions
+        </a>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-section-title">Recrutement</div>
+        <a href="#recrutement-criteres" class="sidebar-link" data-section="recrutement-criteres">
+          <i class="fa-solid fa-list-check"></i> Critères
+        </a>
+        <a href="#recrutement-processus" class="sidebar-link" data-section="recrutement-processus">
+          <i class="fa-solid fa-route"></i> Processus
+        </a>
+        <a href="#recrutement-jeux" class="sidebar-link" data-section="recrutement-jeux">
+          <i class="fa-solid fa-trophy"></i> Postes ouverts
+        </a>
+        <a href="#recrutement-faq" class="sidebar-link" data-section="recrutement-faq">
+          <i class="fa-solid fa-circle-question"></i> FAQ
+        </a>
+      </div>
+
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+
+      <!-- ── INTRO ──────────────────────────────────────────── -->
+      <section class="doc-section" id="intro">
+        <div class="doc-eyebrow">Introduction</div>
+        <h1 class="doc-h1">Documentation <span class="accent">Vanta</span></h1>
+        <p class="doc-lead">
+          Bienvenue sur la documentation officielle de Vanta E-Sport. Ce site regroupe le règlement interne de la team ainsi que toutes les informations relatives au recrutement.
+        </p>
+
+        <div class="callout info">
+          <div class="callout-icon"><i class="fa-solid fa-circle-info"></i></div>
+          <div class="callout-body">
+            <strong>Documentation publique</strong>
+            Ce document est accessible à tous. Il reflète les engagements pris par chaque membre de Vanta envers la team et la communauté.
+          </div>
+        </div>
+
+        <h2 class="doc-h2"><span class="h2-icon"><i class="fa-solid fa-shield"></i></span> Qu'est-ce que Vanta ?</h2>
+        <p class="doc-p">
+          Vanta E-Sport est une organisation compétitive française fondée autour d'une ambition claire : <mark>dominer, progresser, représenter</mark>. Nous réunissons des joueurs passionnés sur plusieurs titres compétitifs avec une structure sérieuse et une communauté bienveillante.
+        </p>
+        <p class="doc-p">
+          La team opère principalement via Discord pour la coordination, les entraînements, les tryouts et les événements internes. Chaque membre est considéré comme un représentant de Vanta, en jeu comme en dehors.
+        </p>
+      </section>
+
+      <!-- ── VALEURS ─────────────────────────────────────────── -->
+      <section class="doc-section" id="valeurs">
+        <div class="doc-eyebrow">Identité</div>
+        <h1 class="doc-h1">Valeurs & <span class="accent">Vision</span></h1>
+        <p class="doc-lead">Ce qui définit Vanta au-delà du jeu.</p>
+
+        <div class="rules-list">
+          <div class="rule-item">
+            <span class="rule-num">⚡</span>
+            <span class="rule-text"><strong>Excellence</strong> — Nous visons toujours le meilleur niveau possible. La médiocrité n'a pas sa place dans notre organisation.</span>
+          </div>
+          <div class="rule-item">
+            <span class="rule-num">🤝</span>
+            <span class="rule-text"><strong>Respect</strong> — Chaque membre est respecté, quelle que soit son origine, son niveau de jeu ou son rôle au sein de la team.</span>
+          </div>
+          <div class="rule-item">
+            <span class="rule-num">🧠</span>
+            <span class="rule-text"><strong>Mentalité</strong> — On apprend de chaque défaite. La progression individuelle nourrit la force collective.</span>
+          </div>
+          <div class="rule-item">
+            <span class="rule-num">🔒</span>
+            <span class="rule-text"><strong>Loyauté</strong> — Être membre de Vanta, c'est s'engager à représenter les couleurs avec fierté et intégrité.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── RÈGLEMENT GÉNÉRAL ───────────────────────────────── -->
+      <section class="doc-section" id="reglement-general">
+        <div class="doc-eyebrow">Règlement</div>
+        <h1 class="doc-h1">Règles <span class="accent">Générales</span></h1>
+        <p class="doc-lead">Ces règles s'appliquent à tous les membres de Vanta, sans exception, en toutes circonstances.</p>
+
+        <h2 class="doc-h2"><span class="h2-icon"><i class="fa-solid fa-gavel"></i></span> Conduite générale</h2>
+
+        <div class="rules-list">
+          <div class="rule-item">
+            <span class="rule-num">01</span>
+            <span class="rule-text"><strong>Respect obligatoire</strong> — Tout manque de respect envers un membre, un staff ou une personne extérieure est interdit. Cela inclut les insultes, la moquerie, le harcèlement ou toute forme de discrimination.</span>
+          </div>
+          <div class="rule-item">
+            <span class="rule-num">02</span>
+            <span class="rule-text"><strong>Représentation de la team</strong> — En jeu ou sur les réseaux sociaux, chaque membre représente Vanta. Tout comportement nuisant à l'image de la team est sanctionnable.</span>
+          </div>
+          <div class="rule-item">
+            <span class="rule-num">03</span>
+            <span class="rule-text"><strong>Implication minimum</strong> — Un membre inactif sans raison valable pendant plus de <mark>30 jours</mark> pourra être retiré de la team après contact du staff.</span>
+          </div>
+          <div class="rule-item">
+            <span class="rule-num">04</span>
+            <span class="rule-text"><strong>Confidentialité interne</strong> — Les stratégies, discussions internes et informations privées de la team ne doivent pas être divulguées à l'extérieur.</span>
+          </div>
+          <div class="rule-item">
+            <span class="rule-num">05</span>
+            <span class="rule-text"><strong>Respect des décisions du staff</strong> — Les décisions prises par le staff sont définitives. Les désaccords se règlent en privé, de manière calme et constructive.</span>
+          </div>
+        </div>
+
+        <div class="callout warning">
+          <div class="callout-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+          <div class="callout-body">
+            <strong>Rappel important</strong>
+            L'appartenance à Vanta est un privilège, pas un droit acquis. Le staff se réserve le droit d'exclure tout membre dont le comportement est jugé incompatible avec les valeurs de la team.
+          </div>
+        </div>
+      </section>
+
+      <!-- ── RÈGLEMENT EN JEU ────────────────────────────────── -->
+      <section class="doc-section" id="reglement-jeu">
+        <div class="doc-eyebrow">Règlement</div>
+        <h1 class="doc-h1">Comportement <span class="accent">en Jeu</span></h1>
+        <p class="doc-lead">Ce que Vanta attend de ses membres lorsqu'ils représentent les couleurs en compétition ou en ranked.</p>
+
+        <h2 class="doc-h2"><span class="h2-icon"><i class="fa-solid fa-gamepad"></i></span> En compétition</h2>
+
+        <div class="rules-list">
+          <div class="rule-item">
+            <span class="rule-num">01</span>
+            <span class="rule-text"><strong>Fair-play absolu</strong> — Le cheating, l'exploitation de bugs, l'utilisation de logiciels tiers ou tout avantage déloyal est <strong>strictement interdit</strong> et entraîne un ban immédiat de la team.</span>
+          </div>
+          <div class="rule-item">
+            <span class="rule-num">02</span>
+            <span class="rule-text"><strong>Communication positive</strong> — En match, la communication doit rester constructive. Les flammes, la toxicité et le blaming nuisent à la performance collective.</span>
+          </div>
+          <div class="rule-item">
+            <span class="rule-num">03</span>
+            <span class="rule-text"><strong>Ponctualité</strong> — Lors d'entraînements ou de tournois programmés, être présent 10 minutes avant le début. Tout retard non signalé est pris en compte.</span>
+          </div>
+          <div class="rule-item">
+            <span class="rule-num">04</span>
+            <span class="rule-text"><strong>Respect des adversaires</strong> — Quelle que soit l'issue du match, on reste fair-play. Aucun message de trash-talk ou de provocation envers les équipes adverses.</span>
+          </div>
+          <div class="rule-item">
+            <span class="rule-num">05</span>
+            <span class="rule-text"><strong>Signalement des problèmes</strong> — En cas de tricheur, bug critique ou problème technique lors d'un match officiel, prévenir immédiatement le staff avant toute action.</span>
+          </div>
+        </div>
+
+        <div class="callout danger">
+          <div class="callout-icon"><i class="fa-solid fa-ban"></i></div>
+          <div class="callout-body">
+            <strong>Tolérance zéro</strong>
+            L'utilisation de cheats ou de logiciels de triche entraîne une exclusion immédiate et définitive de Vanta, sans avertissement préalable.
+          </div>
+        </div>
+      </section>
+
+      <!-- ── RÈGLEMENT DISCORD ───────────────────────────────── -->
+      <section class="doc-section" id="reglement-discord">
+        <div class="doc-eyebrow">Règlement</div>
+        <h1 class="doc-h1">Règles <span class="accent">Discord</span></h1>
+        <p class="doc-lead">Notre Discord est le quartier général de Vanta. Ces règles garantissent un environnement sain pour tous.</p>
+
+        <h2 class="doc-h2"><span class="h2-icon"><i class="fa-brands fa-discord"></i></span> Comportement sur le serveur</h2>
+
+        <div class="rules-list">
+          <div class="rule-item">
+            <span class="rule-num">01</span>
+            <span class="rule-text"><strong>Pas de spam</strong> — Ni dans les salons textuels, ni en vocal. Les messages répétitifs, les mentions abusives et le flood sont interdits.</span>
+          </div>
+          <div class="rule-item">
+            <span class="rule-num">02</span>
+            <span class="rule-text"><strong>Contenu approprié</strong> — Aucun contenu choquant, illégal, pornographique ou discriminatoire. Les mèmes et humour sont tolérés dans les salons dédiés, dans le respect de chacun.</span>
+          </div>
+          <div class="rule-item">
+            <span class="rule-num">03</span>
+            <span class="rule-text"><strong>Pas de pub non autorisée</strong> — Toute promotion de serveur extérieur, lien d'affiliation ou publicité sans accord du staff est interdite.</span>
+          </div>
+          <div class="rule-item">
+            <span class="rule-num">04</span>
+            <span class="rule-text"><strong>Salons vocaux</strong> — Pas de son parasite, micro-coupure récurrente ou musique non désirée. En séance d'entraînement, les micros non nécessaires doivent être coupés.</span>
+          </div>
+          <div class="rule-item">
+            <span class="rule-num">05</span>
+            <span class="rule-text"><strong>Profil Discord</strong> — Le pseudo doit rester reconnaissable. Les membres actifs sont encouragés à adopter le format <span class="tag">VNT · Pseudo</span> pour les matchs officiels.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── SANCTIONS ──────────────────────────────────────── -->
+      <section class="doc-section" id="sanctions">
+        <div class="doc-eyebrow">Règlement</div>
+        <h1 class="doc-h1">Système de <span class="accent">Sanctions</span></h1>
+        <p class="doc-lead">Le système de sanctions est progressif. L'objectif est toujours la correction du comportement, pas la punition.</p>
+
+        <h2 class="doc-h2"><span class="h2-icon"><i class="fa-solid fa-layer-group"></i></span> Échelle des sanctions</h2>
+
+        <table class="sanction-table">
+          <thead>
+            <tr>
+              <th>Niveau</th>
+              <th>Sanction</th>
+              <th>Motifs typiques</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="badge badge-ok">Niveau 0</span></td>
+              <td>Rappel oral</td>
+              <td>Premier écart mineur, maladresse isolée</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-warn">Niveau 1</span></td>
+              <td>Avertissement formel</td>
+              <td>Manque de respect, spam, non-respect des règles Discord</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-mute">Niveau 2</span></td>
+              <td>Mute temporaire</td>
+              <td>Récidive après avertissement, comportement perturbateur</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-kick">Niveau 3</span></td>
+              <td>Exclusion temporaire</td>
+              <td>Comportement grave, troisième infraction, toxicité persistante</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-ban">Niveau 4</span></td>
+              <td>Exclusion définitive</td>
+              <td>Triche, trahison, harcèlement grave, divulgation d'informations internes</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="callout info">
+          <div class="callout-icon"><i class="fa-solid fa-circle-info"></i></div>
+          <div class="callout-body">
+            <strong>Appel possible</strong>
+            Toute sanction de niveau 3 ou plus peut faire l'objet d'un appel auprès du staff via message privé dans les 48h suivant la décision. Les appels sont examinés collectivement.
+          </div>
+        </div>
+      </section>
+
+      <!-- ── CRITÈRES RECRUTEMENT ───────────────────────────── -->
+      <section class="doc-section" id="recrutement-criteres">
+        <div class="doc-eyebrow">Recrutement</div>
+        <h1 class="doc-h1"><span class="accent">Critères</span> de sélection</h1>
+        <p class="doc-lead">Vanta cherche des profils complets — le niveau de jeu compte, mais la mentalité compte autant.</p>
+
+        <div class="criteria-grid">
+          <div class="criteria-card">
+            <div class="criteria-icon">🎮</div>
+            <div class="criteria-title">Niveau compétitif</div>
+            <div class="criteria-desc">Un niveau de jeu cohérent avec la division visée. Des screenshots ou clips récents seront demandés.</div>
+          </div>
+          <div class="criteria-card">
+            <div class="criteria-icon">🧠</div>
+            <div class="criteria-title">Mentalité</div>
+            <div class="criteria-desc">Capacité à recevoir et appliquer des critiques. Aucune toxicité tolérée au tryout.</div>
+          </div>
+          <div class="criteria-card">
+            <div class="criteria-icon">📅</div>
+            <div class="criteria-title">Disponibilité</div>
+            <div class="criteria-desc">Minimum 5 à 7 heures par semaine dédiées à la team (entraînements + matchs).</div>
+          </div>
+          <div class="criteria-card">
+            <div class="criteria-icon">🎙️</div>
+            <div class="criteria-title">Communication</div>
+            <div class="criteria-desc">Avoir un micro fonctionnel. Savoir communiquer en jeu de manière efficace et calme.</div>
+          </div>
+          <div class="criteria-card">
+            <div class="criteria-icon">🇫🇷</div>
+            <div class="criteria-title">Francophone</div>
+            <div class="criteria-desc">Vanta est une team française. La maîtrise du français est indispensable pour la communication.</div>
+          </div>
+          <div class="criteria-card">
+            <div class="criteria-icon">⚖️</div>
+            <div class="criteria-title">Maturité</div>
+            <div class="criteria-desc">Savoir gérer la pression, les défaites et les critiques avec recul. Pas d'âge minimum strict, mais une maturité comportementale est attendue.</div>
+          </div>
+        </div>
+
+        <div class="callout warning">
+          <div class="callout-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+          <div class="callout-body">
+            <strong>Casier & historique</strong>
+            Tout antécédent de ban permanent sur un jeu pour triche est éliminatoire, même si le compte a été réhabilité.
+          </div>
+        </div>
+      </section>
+
+      <!-- ── PROCESSUS RECRUTEMENT ──────────────────────────── -->
+      <section class="doc-section" id="recrutement-processus">
+        <div class="doc-eyebrow">Recrutement</div>
+        <h1 class="doc-h1">Processus de <span class="accent">candidature</span></h1>
+        <p class="doc-lead">De ta candidature à ton intégration dans la team, voici chaque étape du parcours Vanta.</p>
+
+        <div class="steps">
+          <div class="step">
+            <div class="step-bubble">01</div>
+            <div class="step-body">
+              <div class="step-title">Rejoindre le Discord</div>
+              <div class="step-desc">Rends-toi sur notre serveur Discord via le lien officiel. Toutes les candidatures passent par ce canal.</div>
+              <span class="step-tag">discord.gg/Fx5rB7HHHe</span>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-bubble">02</div>
+            <div class="step-body">
+              <div class="step-title">Remplir le formulaire de candidature</div>
+              <div class="step-desc">Dans le salon dédié au recrutement, réponds au formulaire : pseudo, jeu visé, rang actuel, disponibilités, et pourquoi tu veux rejoindre Vanta. Joins des clips ou screenshots si possible.</div>
+              <span class="step-tag">Salon #recrutement</span>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-bubble">03</div>
+            <div class="step-body">
+              <div class="step-title">Examen par le staff</div>
+              <div class="step-desc">Le staff examine ta candidature sous <mark>48 à 72h</mark>. Si ton profil correspond à nos attentes, tu seras contacté en message privé.</div>
+              <span class="step-tag">Délai : 48–72h</span>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-bubble">04</div>
+            <div class="step-body">
+              <div class="step-title">Entretien vocal</div>
+              <div class="step-desc">Un court entretien vocal avec un membre du staff pour mieux te connaître, vérifier ta communication et discuter de tes objectifs dans la team.</div>
+              <span class="step-tag">~15 minutes</span>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-bubble">05</div>
+            <div class="step-body">
+              <div class="step-title">Try-out en jeu</div>
+              <div class="step-desc">Une session de jeu organisée avec des membres de la team pour évaluer ton niveau technique et ton comportement en match.</div>
+              <span class="step-tag">1 à 3 sessions</span>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-bubble">06</div>
+            <div class="step-body">
+              <div class="step-title">Décision & intégration</div>
+              <div class="step-desc">Le staff délibère et te communique la décision finale. En cas d'acceptation, tu reçois ton rôle Discord et tu es officiellement membre de Vanta. Bienvenue dans la team !</div>
+              <span class="step-tag">Décision finale</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="discord-cta">
+          <div class="discord-cta-icon"><i class="fa-brands fa-discord"></i></div>
+          <div class="discord-cta-body">
+            <strong>Prêt à postuler ?</strong>
+            <span>Rejoins le Discord Vanta et rends-toi dans le salon recrutement.</span>
+          </div>
+          <a href="https://discord.gg/Fx5rB7HHHe" target="_blank" class="discord-cta-btn">
+            <i class="fa-brands fa-discord"></i> Rejoindre
+          </a>
+        </div>
+      </section>
+
+      <!-- ── POSTES OUVERTS ─────────────────────────────────── -->
+      <section class="doc-section" id="recrutement-jeux">
+        <div class="doc-eyebrow">Recrutement</div>
+        <h1 class="doc-h1">Postes <span class="accent">ouverts</span></h1>
+        <p class="doc-lead">Vanta recrute activement sur ces titres. Les rangs indiqués sont des minimums recommandés, pas des prérequis bloquants.</p>
+
+        <h2 class="doc-h2"><span class="h2-icon"><i class="fa-solid fa-trophy"></i></span> Jeux actifs</h2>
+
+        <div class="rules-list">
+          <div class="rule-item">
+            <span class="rule-num">🏆</span>
+            <span class="rule-text">
+              <strong>Fortnite</strong> — Joueurs Arena / Compétitif. Rang minimum recommandé : <mark>Contender+</mark>. Maîtrise du build compétitif exigée.
+            </span>
+          </div>
+          <div class="rule-item">
+            <span class="rule-num">🎯</span>
+            <span class="rule-text">
+              <strong>Valorant</strong> — Tous rôles (IGL, Duelliste, Sentinelle…). Rang minimum recommandé : <mark>Platinum 1+</mark>. Bonne communication en callouts.
+            </span>
+          </div>
+          <div class="rule-item">
+            <span class="rule-num">⚽</span>
+            <span class="rule-text">
+              <strong>EA FC</strong> — Joueurs FUT Champions / Weekend League. Niveau minimum recommandé : <mark>Gold 1 / Elite</mark>.
+            </span>
+          </div>
+          <div class="rule-item">
+            <span class="rule-num">🚀</span>
+            <span class="rule-text">
+              <strong>Rocket League</strong> — Équipe 3v3. Rang minimum recommandé : <mark>Diamond 3+</mark> (Grand Champion visé). Mécanique et rotation maîtrisées.
+            </span>
+          </div>
+          <div class="rule-item">
+            <span class="rule-num">💥</span>
+            <span class="rule-text">
+              <strong>CS2</strong> — Tous rôles. Rang minimum recommandé : <mark>Master Guardian Elite+</mark>. Expérience en équipe 5v5 compétitif.
+            </span>
+          </div>
+        </div>
+
+        <div class="callout success">
+          <div class="callout-icon"><i class="fa-solid fa-circle-check"></i></div>
+          <div class="callout-body">
+            <strong>Pas ton jeu dans la liste ?</strong>
+            Si tu es passionné par un autre titre compétitif et que tu penses pouvoir apporter quelque chose à Vanta, contacte directement le staff. Nous sommes ouverts à l'expansion sur de nouveaux jeux.
+          </div>
+        </div>
+      </section>
+
+      <!-- ── FAQ ────────────────────────────────────────────── -->
+      <section class="doc-section" id="recrutement-faq">
+        <div class="doc-eyebrow">Recrutement</div>
+        <h1 class="doc-h1">Questions <span class="accent">fréquentes</span></h1>
+        <p class="doc-lead">Les réponses aux questions les plus posées sur le recrutement Vanta.</p>
+
+        <div class="rules-list">
+          <div class="rule-item">
+            <span class="rule-num">?</span>
+            <span class="rule-text">
+              <strong>Y a-t-il un âge minimum ?</strong><br>
+              Il n'y a pas d'âge minimum strict. Nous cherchons de la maturité comportementale. Des profils très jeunes mais sérieux ont leur place chez Vanta.
+            </span>
+          </div>
+          <div class="rule-item">
+            <span class="rule-num">?</span>
+            <span class="rule-text">
+              <strong>Peut-on être dans plusieurs teams en même temps ?</strong><br>
+              Non. Être membre de Vanta implique une exclusivité sur ton jeu principal. Participer à des tournois pour une autre organisation sans accord du staff est interdit.
+            </span>
+          </div>
+          <div class="rule-item">
+            <span class="rule-num">?</span>
+            <span class="rule-text">
+              <strong>Que se passe-t-il si ma candidature est refusée ?</strong><br>
+              Un refus n'est pas définitif. Tu peux repostuler après <mark>30 jours</mark> si tu as progressé. Le staff peut te donner des retours sur les points à améliorer.
+            </span>
+          </div>
+          <div class="rule-item">
+            <span class="rule-num">?</span>
+            <span class="rule-text">
+              <strong>Le recrutement est-il payant ?</strong><br>
+              Non, jamais. Rejoindre Vanta est entièrement gratuit. Méfie-toi de toute demande de paiement prétendument liée à notre team.
+            </span>
+          </div>
+          <div class="rule-item">
+            <span class="rule-num">?</span>
+            <span class="rule-text">
+              <strong>Je suis streamer / créateur de contenu. Vous recherchez ce profil ?</strong><br>
+              Oui ! Les créateurs de contenu peuvent postuler via un canal dédié sur notre Discord. Les critères sont différents (audience, régularité, qualité du contenu).
+            </span>
+          </div>
+        </div>
+
+        <div class="discord-cta">
+          <div class="discord-cta-icon"><i class="fa-brands fa-discord"></i></div>
+          <div class="discord-cta-body">
+            <strong>Une question sans réponse ici ?</strong>
+            <span>Pose-la directement sur le Discord, le staff répond rapidement.</span>
+          </div>
+          <a href="https://discord.gg/Fx5rB7HHHe" target="_blank" class="discord-cta-btn">
+            <i class="fa-brands fa-discord"></i> Poser ma question
+          </a>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="doc-footer">
+    <div class="doc-footer-brand">
+      <span>VANTA</span> E-SPORT — Documentation Officielle
+    </div>
+    <div class="doc-footer-links">
+      <a href="https://vanta-esport.github.io/site/"><i class="fa-solid fa-arrow-left"></i> Site principal</a>
+      <a href="https://vanta-esport.github.io/site/team.html">Team</a>
+      <a href="https://discord.gg/Fx5rB7HHHe" target="_blank"><i class="fa-brands fa-discord"></i> Discord</a>
+    </div>
+  </footer>
+
+  <script>
+    'use strict';
+
+    /* ── PROGRESS BAR ──────────────────────────────────────────── */
+    const progressBar = document.getElementById('progressBar');
+    window.addEventListener('scroll', () => {
+      const scrolled = window.scrollY;
+      const total    = document.body.scrollHeight - window.innerHeight;
+      progressBar.style.width = (scrolled / total * 100) + '%';
+    }, { passive: true });
+
+    /* ── MOBILE SIDEBAR ────────────────────────────────────────── */
+    const burger  = document.getElementById('burger');
+    const sidebar = document.getElementById('sidebar');
+
+    burger.addEventListener('click', () => {
+      sidebar.classList.toggle('open');
+      burger.classList.toggle('open');
+    });
+
+    // Ferme le sidebar au clic sur un lien (mobile)
+    sidebar.querySelectorAll('.sidebar-link').forEach(link => {
+      link.addEventListener('click', () => {
+        if (window.innerWidth <= 768) {
+          sidebar.classList.remove('open');
+          burger.classList.remove('open');
+        }
+      });
+    });
+
+    /* ── ACTIVE SIDEBAR LINK on scroll ────────────────────────── */
+    const sections  = document.querySelectorAll('.doc-section');
+    const navLinks  = document.querySelectorAll('.sidebar-link[data-section]');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(l => l.classList.remove('active'));
+          const active = document.querySelector(`.sidebar-link[data-section="${entry.target.id}"]`);
+          if (active) active.classList.add('active');
+        }
+      });
+    }, { threshold: 0.25, rootMargin: '-60px 0px -60% 0px' });
+
+    sections.forEach(s => observer.observe(s));
+  </script>
+
+</body>
+</html>
